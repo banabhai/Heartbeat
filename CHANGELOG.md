@@ -2,6 +2,13 @@
 
 Heartbeat uses version numbers in the form major.minor.patch. The current version is also shown at the bottom of the app's Help page.
 
+## 1.7.0 (2 December 2026)
+- Move has a new "Strength plans" group with a Beginner strength plan for body recomposition: 3 full-body sessions a week for 8 to 12 weeks.
+- Each of the 7 steps (warm-up, chair squat, wall push-ups, band row, glute bridge, step-ups, knee plank) shows start and end pictures, sets and reps, and a short how-to.
+- Includes how to train and progress, daily habits (walking, protein, sleep), progress tracking (waist and weight every 2 weeks) and blood pressure safety rules.
+- Sessions can be timed and logged, and count toward the weekly active minutes.
+- New pictures from Open Exercise Illustrations (CC0). The plan is general guidance, still waiting for review by a doctor or physiotherapist.
+
 ## 1.6.0 (26 November 2026)
 - Help now has an "App updates" section with the version number and a "Check for updates" button.
 - The button checks for a newer version and installs it by itself; the app then restarts on the new version. People, readings and settings stay on the device.

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bWQUeL5IoXXkzO/cZPT+hliY+X+m5L/UMQXmfizcrgw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RnYY9jKpqt45tDsjQtpQtFsL4JdI7XeBpNOgntEwq7I='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Heartbeat</title>
@@ -247,6 +247,14 @@ h3.sec{font:600 .8rem var(--display);letter-spacing:.08em;text-transform:upperca
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{background:var(--bg);border-radius:999px;padding:6px 12px;font-size:.85rem}
 .back{align-self:flex-start}
+.plan{display:flex;flex-direction:column;gap:18px;margin:0;padding:0;list-style:none;counter-reset:pl}
+.plan li{display:flex;flex-direction:column;gap:8px;counter-increment:pl}
+.plan .pics figure{aspect-ratio:4/3}
+.plan .pics.n1 figure{aspect-ratio:2/1}
+.plan h4{margin:0;font:600 1rem/1.3 var(--display)}
+.plan h4::before{content:counter(pl) ". ";color:var(--muted)}
+.plan h4 span{font:400 .9rem var(--body,inherit);color:var(--muted);margin-left:6px}
+.plan p{margin:0}
 .steps{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:8px}
 .timer{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 16px;border-radius:20px;background:var(--bg);text-align:center}
 .t-label{font:600 .9rem var(--display);color:var(--brand);letter-spacing:.04em;text-transform:uppercase}
@@ -779,6 +787,9 @@ h3.sec{font:600 .8rem var(--display);letter-spacing:.08em;text-transform:upperca
     <h3 class="sec">Mind and breathing</h3>
     <div class="ex-grid" id="grid-mind"></div>
 
+    <h3 class="sec">Strength plans</h3>
+    <div class="ex-grid" id="grid-plan"></div>
+
     <h3 class="sec">Sleep and calm</h3>
     <div class="ex-grid" id="grid-sleep"></div>
 
@@ -813,8 +824,10 @@ h3.sec{font:600 .8rem var(--display);letter-spacing:.08em;text-transform:upperca
       <div class="row t-ctrl"><button type="button" id="t-go">Start</button><button type="button" class="ghost" id="t-reset">Reset</button><button type="button" class="ghost" id="t-log" hidden>Log minutes</button></div>
       <span class="status" id="t-status" role="status"></span>
     </div>
-    <h3 class="sec">How to do it</h3>
+    <div id="ex-planbox" hidden><h3 class="sec">Each session</h3><ol class="plan" id="ex-plan"></ol></div>
+    <h3 class="sec" id="ex-steps-h">How to do it</h3>
     <ol class="steps" id="ex-steps"></ol>
+    <div id="ex-more"></div>
     <div class="banner soft" id="ex-safety"></div>
     <p class="note" id="ex-link"></p>
   </section>
@@ -865,7 +878,7 @@ h3.sec{font:600 .8rem var(--display);letter-spacing:.08em;text-transform:upperca
       </div></details>
     </div>
     <h3>App updates</h3>
-    <p class="note" id="app-ver">Heartbeat app version 1.6.0</p>
+    <p class="note" id="app-ver">Heartbeat app version 1.7.0</p>
     <div class="row"><button type="button" class="ghost" id="upd-btn">Check for updates</button><span class="status" id="upd-status" role="status"></span></div>
     <p class="note">Heartbeat also checks by itself when you open it and every hour. A new version installs on its own, and you tap Restart to start using it. Your people, readings and settings stay on this device.</p>
   </section>
@@ -1444,7 +1457,7 @@ $("exp-copy").addEventListener("click",async()=>{
 
 // ---------- Move: exercises ----------
 // Illustrations: Open Exercise Illustrations (CC0 1.0), github.com/hitmanrepo/open-exercise-illustrations
-const PIX={walk:["marching-in-place_start","marching-in-place_end"],cycle:["stationary-bike_hold"],wallsit:["wall-sit_hold"],grip:["towel-wring_start","towel-wring_end"],sts:["box-squat_end","box-squat_start"],pushup:["wall-push-up_start","wall-push-up_end"],breathe:["seated-knee-extension_start"],box:["seated-knee-extension_start"],mind:["butterfly-stretch_hold"],ground:["seated-knee-extension_start"],kind:["butterfly-stretch_hold"],mwalk:["marching-in-place_start"],wind:["childs-pose_hold"],pmr:["knees-to-chest_hold"],b478:["lying-spinal-twist_hold"],sigh:["seated-knee-extension_start"],neck:["neck-side-stretch_hold"],stretch:["wall-calf-stretch_hold"]};
+const PIX={walk:["marching-in-place_start","marching-in-place_end"],cycle:["stationary-bike_hold"],wallsit:["wall-sit_hold"],grip:["towel-wring_start","towel-wring_end"],sts:["box-squat_end","box-squat_start"],pushup:["wall-push-up_start","wall-push-up_end"],breathe:["seated-knee-extension_start"],box:["seated-knee-extension_start"],mind:["butterfly-stretch_hold"],ground:["seated-knee-extension_start"],kind:["butterfly-stretch_hold"],mwalk:["marching-in-place_start"],wind:["childs-pose_hold"],pmr:["knees-to-chest_hold"],b478:["lying-spinal-twist_hold"],sigh:["seated-knee-extension_start"],neck:["neck-side-stretch_hold"],stretch:["wall-calf-stretch_hold"],recomp:["box-squat_end"]};
 const pic=(f,alt)=>`<img src="img/${f}.webp" alt="${alt}" loading="lazy" decoding="async">`;
 const picCard=(id,t)=>`<div class="pic">${pic(PIX[id][0],t)}</div>`;
 const picHero=(id,t)=>{const f=PIX[id];return `<div class="pics n${f.length}">${f.map((x,i)=>`<figure>${pic(x,t)}${f.length>1?`<figcaption>${i?"Then":"Start"}</figcaption>`:""}</figure>`).join("")}</div>`;};
@@ -1479,6 +1492,21 @@ const EX=[
    steps:["Stand an arm's length from a wall with hands on the wall at shoulder height.","Keep your body straight and bend your elbows to bring your chest towards the wall.","Push back to the start. Breathe out as you push.","Repeat for 45 seconds, then rest. Do 3 rounds."],
    safety:"Move slowly and keep breathing. Step closer to the wall to make it easier.",
    timer:{mode:"interval",sets:3,work:45,rest:60,workLabel:"Push-ups",restLabel:"Rest"}},
+  {id:"recomp",grp:"plan",title:"Beginner strength plan",kind:"Body recomposition",dur:"30–40 min",freq:"3 days a week, for 8–12 weeks",level:"Beginner",
+   why:"Lose some fat and build some muscle at the same time. Three short full-body sessions a week, for example Monday, Wednesday and Friday, with moderate effort that is safe with high blood pressure. Each exercise below shows the start and end position.",
+   plan:[
+    {n:"Warm up: march or brisk walk",dose:"5 min",pics:["marching-in-place_start","marching-in-place_end"],tip:"March on the spot or walk briskly until you feel warm and breathe a little harder."},
+    {n:"Box or chair squat",dose:"3 × 10",pics:["box-squat_start","box-squat_end"],tip:"Sit back to a sturdy chair, touch it lightly, and stand up. Breathe out as you stand."},
+    {n:"Wall or knee push-ups",dose:"3 × 8–12",pics:["wall-push-up_start","wall-push-up_end"],tip:"Keep your body straight. Breathe out as you push away. Move to knee push-ups on the floor when the wall gets easy."},
+    {n:"Band or dumbbell row",dose:"3 × 10",pics:["band-row_start","band-row_end"],tip:"Pull your elbows back and squeeze your shoulder blades together. Breathe out as you pull."},
+    {n:"Glute bridge",dose:"3 × 12",pics:["glute-bridge_start","glute-bridge_end"],tip:"Lie on your back, knees bent. Push through your heels and lift your hips until your body is straight. Breathe out as you lift."},
+    {n:"Step-ups on a low step",dose:"2 × 8 per leg",pics:["step-ups_start","step-ups_end"],tip:"Use a low, steady step or the bottom stair, and hold a rail if you need to. Do all reps on one leg, then switch."},
+    {n:"Plank, knees down is fine",dose:"3 × 20 seconds",pics:["knee-plank_hold"],tip:"Forearms on the floor, body in a straight line from head to knees. Keep breathing the whole time."}],
+   steps:["Rest 60 to 90 seconds between sets.","Stop each set when you could still do 2 more reps. You should never strain.","When every set feels easy, add 1 to 2 reps or a little weight.","Use the timer below to time the whole session, then log your minutes."],
+   more:[["Daily habits",["Walk 20 to 30 minutes a day, working up to 7,000 to 8,000 steps.","Eat a palm-sized portion of protein at each meal, such as eggs, fish, chicken, skyr, lentils or tofu.","Don't diet hard. Cut sugary drinks and snacks first.","Sleep 7 or more hours."]],
+         ["Track your progress",["Measure your waist and weight every 2 weeks, at the same time of day.","Note how many reps you can do. More reps or more weight means you are getting stronger."]]],
+   safety:"Breathe out as you push and never hold your breath. Skip the session if your blood pressure is 180/110 or higher, or if you feel unwell. If your blood pressure is not under control, get your doctor's OK first. No very heavy lifts. This plan is general guidance and is still waiting for review by a doctor or physiotherapist.",
+   timer:{mode:"watch"}},
   {id:"breathe",grp:"mind",title:"Slow breathing",kind:"Relaxation",dur:"5 min",freq:"Daily",level:"Easy",
    why:"Breathing slowly, about 6 breaths a minute, calms the nervous system and can lower blood pressure for a while. It also helps when a reading makes you anxious.",
    steps:["Sit comfortably with your back supported and feet on the floor.","Breathe in gently through your nose while the circle grows, for 5 seconds.","Breathe out slowly while the circle shrinks, for 5 seconds.","Continue for 5 minutes. Let your shoulders drop."],
@@ -1543,9 +1571,10 @@ const EX=[
 const exById=id=>EX.find(e=>e.id===id);
 const grpOf=id=>exById(id)?.grp||"ex";
 // only physical activity counts towards the weekly active-minutes goal
-const ACT_KINDS=EX.filter(e=>grpOf(e.id)==="ex").map(e=>[e.id,e.title]).concat([["other","Other activity"]]);
+const moves=id=>["ex","plan"].includes(grpOf(id));
+const ACT_KINDS=EX.filter(e=>moves(e.id)).map(e=>[e.id,e.title]).concat([["other","Other activity"]]);
 $("q-kind").innerHTML=ACT_KINDS.map(([v,t])=>`<option value="${v}">${t}</option>`).join("");
-["ex","mind","sleep"].forEach(g=>$("grid-"+g).innerHTML="");
+["ex","plan","mind","sleep"].forEach(g=>$("grid-"+g).innerHTML="");
 for(const e of EX){
   const b=document.createElement("button");b.type="button";b.className="ex-card";
   b.innerHTML=picCard(e.id,"");
@@ -1560,7 +1589,11 @@ function openEx(id){
   $("ex-why").textContent=e.why;
   $("ex-steps").innerHTML="";e.steps.forEach(x=>{const li=document.createElement("li");li.textContent=x;$("ex-steps").append(li);});
   $("ex-safety").textContent="Safety: "+e.safety;
-  $("ex-link").innerHTML=e.grp==="sleep"?'Read more: <a href="https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/" target="_blank" rel="noopener">NHS Every Mind Matters on sleep</a>':e.grp==="mind"?'Read more: <a href="https://www.heart.org/en/healthy-living/healthy-lifestyle/stress-management" target="_blank" rel="noopener">AHA on stress management</a>':e.id==="wallsit"||e.id==="grip"?'Read more: <a href="https://www.heart.org/en/healthy-living/fitness/fitness-basics/strength-and-resistance-training-exercise" target="_blank" rel="noopener">AHA on strength training</a>':'Read more: <a href="https://www.heart.org/en/healthy-living/fitness/fitness-basics/aha-recs-for-physical-activity-in-adults" target="_blank" rel="noopener">AHA activity recommendations</a>';
+  $("ex-planbox").hidden=!e.plan;$("ex-steps-h").textContent=e.plan?"How to train":"How to do it";
+  $("ex-plan").innerHTML=(e.plan||[]).map(x=>`<li><div class="pics n${x.pics.length}">${x.pics.map((f,i)=>`<figure>${pic(f,x.n)}${x.pics.length>1?`<figcaption>${i?"Then":"Start"}</figcaption>`:""}</figure>`).join("")}</div><h4></h4><p></p></li>`).join("");
+  (e.plan||[]).forEach((x,i)=>{const li=$("ex-plan").children[i];li.querySelector("h4").textContent=x.n;const d=document.createElement("span");d.textContent=x.dose;li.querySelector("h4").append(d);li.querySelector("p").textContent=x.tip;});
+  $("ex-more").innerHTML="";(e.more||[]).forEach(([h,l])=>{const t=document.createElement("h3");t.className="sec";t.textContent=h;const u=document.createElement("ul");u.className="steps";l.forEach(x=>{const li=document.createElement("li");li.textContent=x;u.append(li);});$("ex-more").append(t,u);});
+  $("ex-link").innerHTML=e.grp==="sleep"?'Read more: <a href="https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/" target="_blank" rel="noopener">NHS Every Mind Matters on sleep</a>':e.grp==="mind"?'Read more: <a href="https://www.heart.org/en/healthy-living/healthy-lifestyle/stress-management" target="_blank" rel="noopener">AHA on stress management</a>':e.id==="wallsit"||e.id==="grip"||e.id==="recomp"?'Read more: <a href="https://www.heart.org/en/healthy-living/fitness/fitness-basics/strength-and-resistance-training-exercise" target="_blank" rel="noopener">AHA on strength training</a>':'Read more: <a href="https://www.heart.org/en/healthy-living/fitness/fitness-basics/aha-recs-for-physical-activity-in-adults" target="_blank" rel="noopener">AHA activity recommendations</a>';
   show("main","ex");
 }
 $("ex-back").addEventListener("click",()=>{resetTimer();show("main","move");});
@@ -1651,7 +1684,7 @@ $("q-save").addEventListener("click",async()=>{
 function weekStart(){const n=new Date();const d=(n.getDay()+6)%7;const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()-d);return `${m.getFullYear()}-${pad(m.getMonth()+1)}-${pad(m.getDate())}`;}
 function renderMove(p){
   const ws=weekStart();
-  const mins=activityOf(p).filter(a=>a.date>=ws&&grpOf(a.ex)==="ex").reduce((s,a)=>s+(+a.min||0),0);
+  const mins=activityOf(p).filter(a=>a.date>=ws&&moves(a.ex)).reduce((s,a)=>s+(+a.min||0),0);
   const goal=p.shared?420:150;
   $("week-min").textContent=mins;
   $("week-goal").textContent=p.shared?`of ${goal} active minutes this week (60 a day for children)`:`of ${goal} active minutes this week`;
