@@ -2,6 +2,11 @@
 
 Heartbeat uses version numbers in the form major.minor.patch. The current version is also shown at the bottom of the app's Help page.
 
+## 1.8.0 (4 December 2026)
+- New look for every exercise picture: warm, hand-drawn style with orange cel-shaded figures on a dark olive background, inspired by a reference video the owner shared. The art is our own restyle of the CC0 Open Exercise Illustrations, not copied from that video.
+- Exercises with a start and end position now play as a short loop (Start, then Then) instead of two pictures side by side. People who turn on "reduce motion" on their phone still see the two pictures side by side.
+- The exercise name is shown in large white capitals on top of the picture.
+
 ## 1.7.0 (2 December 2026)
 - Move has a new "Strength plans" group with a Beginner strength plan for body recomposition: 3 full-body sessions a week for 8 to 12 weeks.
 - Each of the 7 steps (warm-up, chair squat, wall push-ups, band row, glute bridge, step-ups, knee plank) shows start and end pictures, sets and reps, and a short how-to.

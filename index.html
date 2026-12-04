@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RnYY9jKpqt45tDsjQtpQtFsL4JdI7XeBpNOgntEwq7I='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jTVCGvJQx4NcirMreGM6fXJo+cckD/uS1wHcSywGB0Q='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Heartbeat</title>
@@ -218,7 +218,7 @@ button.ghost{border:1px solid var(--line);color:var(--fg)}
 h3.sec{font:600 .8rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
 .ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ex-card{display:flex;flex-direction:column;gap:6px;text-align:left;padding:0;border:0;background:transparent;color:var(--fg);border-radius:16px;font-weight:400}
-.pic,.pics figure{background:linear-gradient(#08090b 55%,#16181d);border-radius:16px;overflow:hidden;margin:0;position:relative}
+.pic,.pics figure{background:radial-gradient(ellipse at 50% 40%,#5a4b2e,#2f2818 80%);border-radius:16px;overflow:hidden;margin:0;position:relative}
 .pic{aspect-ratio:1}
 .pic img,.pics img{width:100%;height:100%;object-fit:contain;display:block}
 .pics{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
@@ -226,6 +226,16 @@ h3.sec{font:600 .8rem var(--display);letter-spacing:.08em;text-transform:upperca
 .pics figure{aspect-ratio:3/4;border-radius:20px}
 .pics.n1 figure{aspect-ratio:3/2}
 .pics figcaption{position:absolute;left:10px;bottom:10px;font-size:.72rem;font-weight:600;color:#fff;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:99px}
+.pics.flip{grid-template-columns:1fr}
+.pics.flip figure{aspect-ratio:4/3}
+.pics.flip img{position:absolute;inset:0}
+.pics.flip img+img{animation:flip 2.6s ease-in-out infinite}
+.pics.flip .l1{animation:l1 2.6s linear infinite}
+.pics.flip .l2{animation:l2 2.6s linear infinite}
+@keyframes l1{0%,45%{opacity:1}45.1%,95%{opacity:0}95.1%,100%{opacity:1}}
+@keyframes l2{0%,45%{opacity:0}45.1%,95%{opacity:1}95.1%,100%{opacity:0}}
+@keyframes flip{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.pics .cap{position:absolute;top:14px;left:12px;right:12px;text-align:center;font:800 clamp(1.25rem,6vw,1.9rem)/1.05 var(--display);letter-spacing:.01em;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.35);z-index:1;pointer-events:none}
 .ex-card b{font:600 1rem/1.25 var(--display)}
 .ex-card span{font-size:.8rem;color:var(--muted)}
 .ex-card:hover .pic{outline:2px solid var(--line)}
@@ -878,7 +888,7 @@ h3.sec{font:600 .8rem var(--display);letter-spacing:.08em;text-transform:upperca
       </div></details>
     </div>
     <h3>App updates</h3>
-    <p class="note" id="app-ver">Heartbeat app version 1.7.0</p>
+    <p class="note" id="app-ver">Heartbeat app version 1.8.0</p>
     <div class="row"><button type="button" class="ghost" id="upd-btn">Check for updates</button><span class="status" id="upd-status" role="status"></span></div>
     <p class="note">Heartbeat also checks by itself when you open it and every hour. A new version installs on its own, and you tap Restart to start using it. Your people, readings and settings stay on this device.</p>
   </section>
@@ -1456,11 +1466,16 @@ $("exp-copy").addEventListener("click",async()=>{
 });
 
 // ---------- Move: exercises ----------
-// Illustrations: Open Exercise Illustrations (CC0 1.0), github.com/hitmanrepo/open-exercise-illustrations
+// Illustrations: based on Open Exercise Illustrations (CC0 1.0), github.com/hitmanrepo/open-exercise-illustrations, restyled by toon_style.py
 const PIX={walk:["marching-in-place_start","marching-in-place_end"],cycle:["stationary-bike_hold"],wallsit:["wall-sit_hold"],grip:["towel-wring_start","towel-wring_end"],sts:["box-squat_end","box-squat_start"],pushup:["wall-push-up_start","wall-push-up_end"],breathe:["seated-knee-extension_start"],box:["seated-knee-extension_start"],mind:["butterfly-stretch_hold"],ground:["seated-knee-extension_start"],kind:["butterfly-stretch_hold"],mwalk:["marching-in-place_start"],wind:["childs-pose_hold"],pmr:["knees-to-chest_hold"],b478:["lying-spinal-twist_hold"],sigh:["seated-knee-extension_start"],neck:["neck-side-stretch_hold"],stretch:["wall-calf-stretch_hold"],recomp:["box-squat_end"]};
 const pic=(f,alt)=>`<img src="img/${f}.webp" alt="${alt}" loading="lazy" decoding="async">`;
 const picCard=(id,t)=>`<div class="pic">${pic(PIX[id][0],t)}</div>`;
-const picHero=(id,t)=>{const f=PIX[id];return `<div class="pics n${f.length}">${f.map((x,i)=>`<figure>${pic(x,t)}${f.length>1?`<figcaption>${i?"Then":"Start"}</figcaption>`:""}</figure>`).join("")}</div>`;};
+// Two-frame moves play as a loop (start, then end), like a short clip; side by side if the user prefers less motion.
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+const picSet=(f,t,cap)=>{const c=cap?`<span class="cap">${cap}</span>`:"";
+  if(f.length>1&&!still.matches)return `<div class="pics flip"><figure>${c}${pic(f[0],t)}${pic(f[1],"")}<figcaption class="l1">Start</figcaption><figcaption class="l2">Then</figcaption></figure></div>`;
+  return `<div class="pics n${f.length}">${f.map((x,i)=>`<figure>${i?"":c}${pic(x,t)}${f.length>1?`<figcaption>${i?"Then":"Start"}</figcaption>`:""}</figure>`).join("")}</div>`;};
+const picHero=(id,t)=>picSet(PIX[id],t,t);
 const EX=[
   {id:"walk",title:"Brisk walking",kind:"Cardio",dur:"30 min",freq:"5 days a week",level:"Easy",
    why:"Regular cardio is one of the best-proven ways to lower blood pressure and strengthen the heart. Walking needs no equipment and is gentle on the joints.",
@@ -1590,7 +1605,7 @@ function openEx(id){
   $("ex-steps").innerHTML="";e.steps.forEach(x=>{const li=document.createElement("li");li.textContent=x;$("ex-steps").append(li);});
   $("ex-safety").textContent="Safety: "+e.safety;
   $("ex-planbox").hidden=!e.plan;$("ex-steps-h").textContent=e.plan?"How to train":"How to do it";
-  $("ex-plan").innerHTML=(e.plan||[]).map(x=>`<li><div class="pics n${x.pics.length}">${x.pics.map((f,i)=>`<figure>${pic(f,x.n)}${x.pics.length>1?`<figcaption>${i?"Then":"Start"}</figcaption>`:""}</figure>`).join("")}</div><h4></h4><p></p></li>`).join("");
+  $("ex-plan").innerHTML=(e.plan||[]).map(x=>`<li>${picSet(x.pics,x.n)}<h4></h4><p></p></li>`).join("");
   (e.plan||[]).forEach((x,i)=>{const li=$("ex-plan").children[i];li.querySelector("h4").textContent=x.n;const d=document.createElement("span");d.textContent=x.dose;li.querySelector("h4").append(d);li.querySelector("p").textContent=x.tip;});
   $("ex-more").innerHTML="";(e.more||[]).forEach(([h,l])=>{const t=document.createElement("h3");t.className="sec";t.textContent=h;const u=document.createElement("ul");u.className="steps";l.forEach(x=>{const li=document.createElement("li");li.textContent=x;u.append(li);});$("ex-more").append(t,u);});
   $("ex-link").innerHTML=e.grp==="sleep"?'Read more: <a href="https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/" target="_blank" rel="noopener">NHS Every Mind Matters on sleep</a>':e.grp==="mind"?'Read more: <a href="https://www.heart.org/en/healthy-living/healthy-lifestyle/stress-management" target="_blank" rel="noopener">AHA on stress management</a>':e.id==="wallsit"||e.id==="grip"||e.id==="recomp"?'Read more: <a href="https://www.heart.org/en/healthy-living/fitness/fitness-basics/strength-and-resistance-training-exercise" target="_blank" rel="noopener">AHA on strength training</a>':'Read more: <a href="https://www.heart.org/en/healthy-living/fitness/fitness-basics/aha-recs-for-physical-activity-in-adults" target="_blank" rel="noopener">AHA activity recommendations</a>';
